@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react'
-import type { GlossaryCategory, GlossaryFaqItem } from '../data/types'
-import { filterGlossaryItems } from '../engine/searchGlossary'
+import type { BoardSpace, GlossaryCategory, GlossaryFaqItem } from '../data/types'
+import { filterGlossaryItems, normalizeSearchText } from '../engine/searchGlossary'
 import { assetUrl } from '../utils/assetUrl'
 
 export interface GlossaryFaqSectionProps {
   items: readonly GlossaryFaqItem[]
+  boardSpaces?: readonly BoardSpace[]
 }
 
 const CATEGORY_TABS: readonly { id: GlossaryCategory | 'all'; label: string }[] = [
@@ -14,20 +15,49 @@ const CATEGORY_TABS: readonly { id: GlossaryCategory | 'all'; label: string }[] 
   { id: 'faq', label: 'FAQ & Pegadinhas' },
 ]
 
-const CATEGORY_BADGE: Record<GlossaryCategory, string> = {
+const CATEGORY_BADGE: Record<GlossaryCategory | 'space', string> = {
   icon: 'Ícone oficial',
   term: 'Termo de regra',
   faq: 'FAQ Oficial',
+  space: 'Espaço do Tabuleiro',
 }
 
-export function GlossaryFaqSection({ items }: GlossaryFaqSectionProps) {
+export function GlossaryFaqSection({ items, boardSpaces = [] }: GlossaryFaqSectionProps) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<GlossaryCategory | 'all'>('all')
 
-  const filtered = useMemo(
-    () => filterGlossaryItems(items, query, category),
-    [items, query, category],
-  )
+  const filtered = useMemo(() => {
+    const baseMatches = filterGlossaryItems(items, query, category).map((item) => ({
+      ...item,
+      badge: CATEGORY_BADGE[item.category],
+    }))
+
+    const normQuery = normalizeSearchText(query)
+    if (!normQuery || category !== 'all' || boardSpaces.length === 0) {
+      return baseMatches
+    }
+
+    const tokens = normQuery.split(/\s+/)
+    const spaceMatches = boardSpaces
+      .filter((space) => {
+        const hay = normalizeSearchText(
+          `${space.namePt} ${space.nameEn} ${space.cost} ${space.requirement ?? ''} ${space.rewards}`,
+        )
+        return tokens.every((t) => hay.includes(t))
+      })
+      .map((space) => ({
+        id: `space-${space.id}`,
+        category: 'term' as const,
+        titlePt: space.namePt,
+        titleEn: space.nameEn,
+        summary: `Custo: ${space.cost}. ${space.requirement ? `Requisito: ${space.requirement} ` : ''}Efeito: ${space.rewards}`,
+        iconImage: undefined,
+        sourceId: space.sourceId,
+        badge: CATEGORY_BADGE.space,
+      }))
+
+    return [...baseMatches, ...spaceMatches]
+  }, [items, boardSpaces, query, category])
 
   return (
     <div className="section-stack">
@@ -125,7 +155,7 @@ export function GlossaryFaqSection({ items }: GlossaryFaqSectionProps) {
                     )}
                   </div>
                 </div>
-                <span className="tag">{CATEGORY_BADGE[item.category]}</span>
+                <span className="tag">{item.badge}</span>
               </div>
               <p className="space-meta-line">{item.summary}</p>
             </article>

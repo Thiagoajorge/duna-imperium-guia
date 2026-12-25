@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import type { KeyboardEvent } from 'react'
+import { useRef, useState } from 'react'
 import type { CardAnatomyData, CardHotspot } from '../data/types'
 import { assetUrl } from '../utils/assetUrl'
 
@@ -11,11 +12,34 @@ type TurnPreviewMode = 'agent' | 'reveal'
 export function CardAnatomySection({ data }: CardAnatomySectionProps) {
   const [turnMode, setTurnMode] = useState<TurnPreviewMode>('agent')
   const [selectedLetter, setSelectedLetter] = useState<CardHotspot['letter']>('D')
+  const agentTabRef = useRef<HTMLButtonElement | null>(null)
+  const revealTabRef = useRef<HTMLButtonElement | null>(null)
 
   const activeHotspot =
     data.hotspots.find((h) => h.letter === selectedLetter) ?? data.hotspots[0]
 
   const modeSummary = turnMode === 'agent' ? data.agentModeSummary : data.revealModeSummary
+
+  const selectMode = (next: TurnPreviewMode, focusTab = false) => {
+    setTurnMode(next)
+    setSelectedLetter(next === 'agent' ? 'D' : 'E')
+    if (focusTab) {
+      ;(next === 'agent' ? agentTabRef : revealTabRef).current?.focus()
+    }
+  }
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault()
+      selectMode(turnMode === 'agent' ? 'reveal' : 'agent', true)
+    } else if (event.key === 'Home') {
+      event.preventDefault()
+      selectMode('agent', true)
+    } else if (event.key === 'End') {
+      event.preventDefault()
+      selectMode('reveal', true)
+    }
+  }
 
   return (
     <div className="section-stack">
@@ -33,28 +57,28 @@ export function CardAnatomySection({ data }: CardAnatomySectionProps) {
             </h2>
             <div className="widget-tablist" role="tablist" aria-label="Modo de uso da carta">
               <button
+                ref={agentTabRef}
                 id="tab-card-agent"
                 type="button"
                 role="tab"
                 className="widget-tab"
                 aria-selected={turnMode === 'agent'}
-                onClick={() => {
-                  setTurnMode('agent')
-                  setSelectedLetter('D')
-                }}
+                tabIndex={turnMode === 'agent' ? 0 : -1}
+                onKeyDown={handleTabKeyDown}
+                onClick={() => selectMode('agent')}
               >
                 Turno do Agente
               </button>
               <button
+                ref={revealTabRef}
                 id="tab-card-reveal"
                 type="button"
                 role="tab"
                 className="widget-tab"
                 aria-selected={turnMode === 'reveal'}
-                onClick={() => {
-                  setTurnMode('reveal')
-                  setSelectedLetter('E')
-                }}
+                tabIndex={turnMode === 'reveal' ? 0 : -1}
+                onKeyDown={handleTabKeyDown}
+                onClick={() => selectMode('reveal')}
               >
                 Turno de Revelar
               </button>
@@ -119,6 +143,7 @@ export function CardAnatomySection({ data }: CardAnatomySectionProps) {
         <div className="anatomy-detail-col">
           <div
             role="tabpanel"
+            tabIndex={0}
             aria-labelledby={turnMode === 'agent' ? 'tab-card-agent' : 'tab-card-reveal'}
             className="surface-inset mode-outcome-panel"
           >

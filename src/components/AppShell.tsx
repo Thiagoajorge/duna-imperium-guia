@@ -7,6 +7,7 @@ import type { AppRoute } from '../engine/router'
 export interface AppShellProps {
   route: AppRoute
   onNavigate: (nextRoute: AppRoute) => void
+  savedRoundStepIndex?: number
   activeExpansionIds: readonly ExpansionId[]
   availableExpansions: readonly ExpansionLayer[]
   onToggleExpansion: (expansionId: ExpansionId) => void
@@ -16,12 +17,14 @@ export interface AppShellProps {
 export function AppShell({
   route,
   onNavigate,
+  savedRoundStepIndex = 0,
   activeExpansionIds,
   availableExpansions,
   onToggleExpansion,
   children,
 }: AppShellProps) {
   const activeModuleRef = useRef<HTMLAnchorElement | null>(null)
+  const mainRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     if (route.mode === 'consulta' && activeModuleRef.current) {
@@ -40,14 +43,19 @@ export function AppShell({
     onNavigate(nextRoute)
   }
 
+  const handleSkipToContent = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault()
+    mainRef.current?.focus()
+  }
+
   const consultDefaultRoute: AppRoute =
     route.mode === 'consulta' ? route : { mode: 'consulta', module: 'inicio' }
   const roundDefaultRoute: AppRoute =
-    route.mode === 'rodada' ? route : { mode: 'rodada', stepIndex: 0 }
+    route.mode === 'rodada' ? route : { mode: 'rodada', stepIndex: savedRoundStepIndex }
 
   return (
     <div className="app-shell">
-      <a className="skip-link" href="#conteudo-principal">
+      <a className="skip-link" href="#conteudo-principal" onClick={handleSkipToContent}>
         Pular para o conteúdo
       </a>
 
@@ -133,7 +141,7 @@ export function AppShell({
         )}
       </header>
 
-      <main id="conteudo-principal" className="main-content">
+      <main id="conteudo-principal" ref={mainRef} tabIndex={-1} className="main-content">
         {children}
       </main>
 

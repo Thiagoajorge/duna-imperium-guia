@@ -157,13 +157,16 @@ export function BoardExplorerSection({
                 <button
                   key={region.id}
                   type="button"
-                  className={`board-region-hotspot ${isSelected ? 'is-selected' : ''}`}
+                  className={`board-region-hotspot ${isSelected ? 'is-selected' : ''} ${
+                    region.labelAlign === 'bottom-left' ? 'align-bottom' : ''
+                  }`}
                   style={{
                     left: `${region.bounds.left}%`,
                     top: `${region.bounds.top}%`,
                     width: `${region.bounds.width}%`,
                     height: `${region.bounds.height}%`,
                     borderColor: region.accentToken,
+                    clipPath: region.clipPath,
                   }}
                   aria-label={`Explorar região ${region.namePt}`}
                   aria-pressed={isSelected}

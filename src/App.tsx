@@ -30,15 +30,30 @@ export default function App() {
 
   const maxStepIndex = Math.max(0, data.simulatedRound.length - 1)
 
-  const [roundProgress, setRoundProgress] = useState(() => loadRoundProgress(maxStepIndex))
-
-  const [route, setRoute] = useState<AppRoute>(() =>
-    parseHashRoute(typeof window !== 'undefined' ? window.location.hash : '', maxStepIndex),
+  const initialRoute = useMemo(
+    () => parseHashRoute(typeof window !== 'undefined' ? window.location.hash : '', maxStepIndex),
+    [maxStepIndex],
   )
+
+  const [route, setRoute] = useState<AppRoute>(initialRoute)
+
+  const [roundProgress, setRoundProgress] = useState(() => {
+    const loaded = loadRoundProgress(maxStepIndex)
+    if (initialRoute.mode === 'rodada' && loaded.stepIndex !== initialRoute.stepIndex) {
+      const synced = { ...loaded, stepIndex: initialRoute.stepIndex }
+      saveRoundProgress(synced)
+      return synced
+    }
+    return loaded
+  })
 
   useEffect(() => {
     const onHashChange = () => {
-      const next = parseHashRoute(window.location.hash, maxStepIndex)
+      const rawHash = window.location.hash
+      if (rawHash && !rawHash.startsWith('#/')) {
+        return
+      }
+      const next = parseHashRoute(rawHash, maxStepIndex)
       setRoute(next)
       if (next.mode === 'rodada') {
         setRoundProgress((prev) => {
@@ -52,32 +67,24 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [maxStepIndex])
 
-  const navigate = useCallback(
-    (nextRoute: AppRoute) => {
-      const resolvedRoute: AppRoute =
-        nextRoute.mode === 'rodada' && route.mode !== 'rodada' && nextRoute.stepIndex === 0
-          ? { mode: 'rodada', stepIndex: roundProgress.stepIndex }
-          : nextRoute
+  const navigate = useCallback((nextRoute: AppRoute) => {
+    setRoute(nextRoute)
+    if (nextRoute.mode === 'rodada') {
+      setRoundProgress((prev) => {
+        const updated = { ...prev, stepIndex: nextRoute.stepIndex }
+        saveRoundProgress(updated)
+        return updated
+      })
+    }
 
-      setRoute(resolvedRoute)
-      if (resolvedRoute.mode === 'rodada') {
-        setRoundProgress((prev) => {
-          const updated = { ...prev, stepIndex: resolvedRoute.stepIndex }
-          saveRoundProgress(updated)
-          return updated
-        })
-      }
-
-      const nextHash = buildHashRoute(resolvedRoute)
-      if (typeof window !== 'undefined' && window.location.hash !== nextHash) {
-        window.location.hash = nextHash
-      }
-      if (typeof window !== 'undefined') {
-        window.scrollTo({ top: 0, behavior: 'auto' })
-      }
-    },
-    [route.mode, roundProgress.stepIndex],
-  )
+    const nextHash = buildHashRoute(nextRoute)
+    if (typeof window !== 'undefined' && window.location.hash !== nextHash) {
+      window.location.hash = nextHash
+    }
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+  }, [])
 
   const openConsultModule = useCallback(
     (module: ConsultModuleId) => {
@@ -195,7 +202,7 @@ export default function App() {
           />
         )
       case 'glossario':
-        return <GlossaryFaqSection items={data.glossaryFaq} />
+        return <GlossaryFaqSection items={data.glossaryFaq} boardSpaces={data.boardSpaces} />
     }
   }
 
@@ -203,6 +210,7 @@ export default function App() {
     <AppShell
       route={route}
       onNavigate={navigate}
+      savedRoundStepIndex={roundProgress.stepIndex}
       activeExpansionIds={activeExpansionIds}
       availableExpansions={AVAILABLE_EXPANSIONS}
       onToggleExpansion={toggleExpansion}

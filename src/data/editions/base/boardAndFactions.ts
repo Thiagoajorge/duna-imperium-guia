@@ -70,6 +70,7 @@ export const BOARD_REGIONS: readonly BoardRegion[] = [
     tagline: 'Áreas habitadas de Combate para comprar cartas, Intriga, tropas e bônus de Controle.',
     accentToken: 'var(--zone-city)',
     bounds: { left: 32, top: 24, width: 59, height: 32 },
+    clipPath: 'polygon(0% 0%, 100% 0%, 100% 42%, 44% 100%, 0% 100%)',
   },
   {
     id: 'deserto',
@@ -80,6 +81,8 @@ export const BOARD_REGIONS: readonly BoardRegion[] = [
     tagline: 'Os 3 espaços de mineração que acumulam +1 Especiaria bônus quando ficam vazios.',
     accentToken: 'var(--zone-desert)',
     bounds: { left: 28, top: 41, width: 64, height: 26 },
+    clipPath: 'polygon(36% 42%, 68% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 48%)',
+    labelAlign: 'bottom-left',
   },
 ]
 

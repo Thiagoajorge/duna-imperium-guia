@@ -19,21 +19,40 @@
 .phase-progress-strip {
   list-style: none;
   margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 0 0 0.2rem;
+  display: flex;
+  overflow-x: auto;
   gap: 0.35rem;
+  scrollbar-width: none;
+}
+
+.phase-progress-strip::-webkit-scrollbar {
+  display: none;
 }
 
 .phase-pill {
-  padding: 0.45rem 0.35rem;
+  flex: none;
+  white-space: nowrap;
+  padding: 0.45rem 0.7rem;
   border-radius: var(--radius-sm);
   text-align: center;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   border: 1px solid var(--border-subtle);
   background: var(--bg-inset);
   color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .phase-progress-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+
+  .phase-pill {
+    padding: 0.45rem 0.35rem;
+  }
 }
 
 .phase-pill.is-done {

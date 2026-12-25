@@ -113,6 +113,8 @@ export interface BoardRegion {
     width: number
     height: number
   }
+  clipPath?: string
+  labelAlign?: 'top-left' | 'bottom-left'
 }
 
 export interface BoardSpace {

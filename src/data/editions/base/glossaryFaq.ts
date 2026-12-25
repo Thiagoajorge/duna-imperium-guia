@@ -544,6 +544,17 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     sourceId: 'base',
   },
   {
+    id: 'faq-emboscada-intriga-combate',
+    category: 'faq',
+    titlePt: 'Emboscada e Ordem de Intriga de Combate',
+    titleEn: 'Ambush & Combat Intrigue Timing',
+    aliasesPt: ['Passar no combate', 'Cartas de Intriga de Combate'],
+    aliasesEn: ['Ambush', 'Passing in Combat'],
+    summary:
+      'Emboscada (Ambush) soma +4 de força imediatamente na Trilha de Combate (exige ao menos 1 tropa no Conflito). Mesmo se você já passou sua vez na Fase de Combate, volta a poder jogar Intrigas caso outro jogador jogue uma carta depois — o Combate só fecha quando todos passarem consecutivamente.',
+    sourceId: 'base',
+  },
+  {
     id: 'faq-quando-vence-conflito',
     category: 'faq',
     titlePt: 'Cartas "Quando você vence um Conflito"',
