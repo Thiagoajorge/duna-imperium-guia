@@ -1,0 +1,134 @@
+{
+  "hero-sandworm.webp": {
+    "file": "hero-sandworm.webp",
+    "width": 1400,
+    "height": 1036,
+    "bytes": 65458
+  },
+  "board-full.webp": {
+    "file": "board-full.webp",
+    "width": 1400,
+    "height": 1400,
+    "bytes": 177670
+  },
+  "card-lady-jessica.webp": {
+    "file": "card-lady-jessica.webp",
+    "width": 279,
+    "height": 390,
+    "bytes": 19616
+  },
+  "conflict-arrakina-sitiada.webp": {
+    "file": "conflict-arrakina-sitiada.webp",
+    "width": 177,
+    "height": 270,
+    "bytes": 6550
+  },
+  "card-duna-planeta-deserto.webp": {
+    "file": "card-duna-planeta-deserto.webp",
+    "width": 143,
+    "height": 188,
+    "bytes": 4676
+  },
+  "card-duncan-idaho.webp": {
+    "file": "card-duncan-idaho.webp",
+    "width": 148,
+    "height": 192,
+    "bytes": 6826
+  },
+  "card-iniciada-bene-gesserit.webp": {
+    "file": "card-iniciada-bene-gesserit.webp",
+    "width": 143,
+    "height": 188,
+    "bytes": 5724
+  },
+  "intrigue-emboscada.webp": {
+    "file": "intrigue-emboscada.webp",
+    "width": 246,
+    "height": 333,
+    "bytes": 6744
+  },
+  "icon-imperador.webp": {
+    "file": "icon-imperador.webp",
+    "width": 126,
+    "height": 126,
+    "bytes": 3850
+  },
+  "icon-guilda.webp": {
+    "file": "icon-guilda.webp",
+    "width": 126,
+    "height": 126,
+    "bytes": 3324
+  },
+  "icon-bene-gesserit.webp": {
+    "file": "icon-bene-gesserit.webp",
+    "width": 126,
+    "height": 126,
+    "bytes": 4286
+  },
+  "icon-fremen.webp": {
+    "file": "icon-fremen.webp",
+    "width": 126,
+    "height": 126,
+    "bytes": 3502
+  },
+  "icon-landsraad.webp": {
+    "file": "icon-landsraad.webp",
+    "width": 92,
+    "height": 92,
+    "bytes": 2426
+  },
+  "icon-cidade.webp": {
+    "file": "icon-cidade.webp",
+    "width": 92,
+    "height": 92,
+    "bytes": 2266
+  },
+  "icon-especiaria.webp": {
+    "file": "icon-especiaria.webp",
+    "width": 92,
+    "height": 92,
+    "bytes": 2102
+  },
+  "mentat-piece.webp": {
+    "file": "mentat-piece.webp",
+    "width": 133,
+    "height": 147,
+    "bytes": 2564
+  },
+  "leader-duque-leto.webp": {
+    "file": "leader-duque-leto.webp",
+    "width": 758,
+    "height": 356,
+    "bytes": 33464
+  },
+  "card-reveal-trio.webp": {
+    "file": "card-reveal-trio.webp",
+    "width": 635,
+    "height": 276,
+    "bytes": 29268
+  },
+  "intrigue-trio.webp": {
+    "file": "intrigue-trio.webp",
+    "width": 680,
+    "height": 316,
+    "bytes": 25718
+  },
+  "alliance-tokens.webp": {
+    "file": "alliance-tokens.webp",
+    "width": 536,
+    "height": 122,
+    "bytes": 14632
+  },
+  "resources-trio.webp": {
+    "file": "resources-trio.webp",
+    "width": 232,
+    "height": 80,
+    "bytes": 6112
+  },
+  "starting-deck.webp": {
+    "file": "starting-deck.webp",
+    "width": 1100,
+    "height": 211,
+    "bytes": 33850
+  }
+}

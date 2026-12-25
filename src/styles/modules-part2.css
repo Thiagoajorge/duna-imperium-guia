@@ -1,0 +1,288 @@
+/* ==========================================================================
+   Module 4: 5 Phases & Interactive Combat Simulator
+   ========================================================================== */
+.phases-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.phase-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.phase-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.phase-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--accent-spice);
+  color: #150e08;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.phase-lead {
+  color: var(--text-parchment);
+  font-weight: 600;
+}
+
+.sim-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sim-players-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.sim-player-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sim-player-card.is-winner {
+  border-color: var(--accent-spice);
+}
+
+.sim-player-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sim-strength-badge {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-gold-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-gold);
+}
+
+.sim-controls-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sim-control-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.sim-control-row small {
+  color: var(--text-muted);
+}
+
+.mini-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.step-btn {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-parchment);
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-btn:hover:not(:disabled) {
+  border-color: var(--accent-spice);
+  background: var(--accent-spice-soft);
+}
+
+.step-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.step-val {
+  min-width: 2ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-reward-pill {
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid var(--border-subtle);
+}
+
+.sim-reward-pill.tier-1 {
+  background: var(--accent-spice-soft);
+  border-color: var(--accent-spice);
+  color: #ffd9b3;
+}
+
+.sim-reward-pill.tier-2 {
+  background: var(--accent-gold-soft);
+  border-color: var(--accent-gold);
+  color: #f4d89f;
+}
+
+.sim-reward-pill.tier-3 {
+  background: var(--accent-ibad-soft);
+  border-color: var(--accent-ibad);
+  color: #bfe4ff;
+}
+
+.sim-reward-pill.tier-none {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+}
+
+.tiebreaker-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.tiebreaker-pills {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ==========================================================================
+   Module 5: Intrigue, Leaders & Tips
+   ========================================================================== */
+.intrigue-showcase,
+.leader-showcase {
+  margin: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  padding: var(--space-3);
+  display: flex;
+  justify-content: center;
+}
+
+.intrigue-type-card,
+.leader-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.intrigue-type-head,
+.leader-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+/* ==========================================================================
+   Module 6: Bilingual Searchable Glossary & FAQ
+   ========================================================================== */
+.search-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.search-input-wrap {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  min-height: 48px;
+  padding: 0.65rem 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-inset);
+  color: var(--text-parchment);
+  font-size: var(--text-base);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.glossary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.glossary-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.glossary-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.glossary-title {
+  font-size: var(--text-lg);
+}
+
+.glossary-icon-img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@media (min-width: 720px) {
+  .sim-players-grid,
+  .glossary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
