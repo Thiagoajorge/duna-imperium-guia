@@ -1,122 +1,64 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { AppShell } from './components/AppShell'
+import { AVAILABLE_EXPANSIONS, BASE_EDITION } from './data/registry'
+import { resolveGuideData } from './data/resolveGuideData'
+import type { ExpansionId } from './data/types'
+import { buildHashRoute, parseHashRoute } from './engine/router'
+import type { AppRoute } from './engine/router'
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [activeExpansionIds, setActiveExpansionIds] = useState<ExpansionId[]>([])
+
+  const data = useMemo(() => {
+    const selectedLayers = AVAILABLE_EXPANSIONS.filter((exp) =>
+      activeExpansionIds.includes(exp.id),
+    )
+    return resolveGuideData(BASE_EDITION, selectedLayers)
+  }, [activeExpansionIds])
+
+  const maxStepIndex = Math.max(0, data.simulatedRound.length - 1)
+
+  const [route, setRoute] = useState<AppRoute>(() =>
+    parseHashRoute(typeof window !== 'undefined' ? window.location.hash : '', maxStepIndex),
+  )
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setRoute(parseHashRoute(window.location.hash, maxStepIndex))
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [maxStepIndex])
+
+  const navigate = useCallback((nextRoute: AppRoute) => {
+    setRoute(nextRoute)
+    const nextHash = buildHashRoute(nextRoute)
+    if (typeof window !== 'undefined' && window.location.hash !== nextHash) {
+      window.location.hash = nextHash
+    }
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+  }, [])
+
+  const toggleExpansion = useCallback((expansionId: ExpansionId) => {
+    setActiveExpansionIds((prev) =>
+      prev.includes(expansionId) ? prev.filter((id) => id !== expansionId) : [...prev, expansionId],
+    )
+  }, [])
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <AppShell
+      route={route}
+      onNavigate={navigate}
+      activeExpansionIds={activeExpansionIds}
+      availableExpansions={AVAILABLE_EXPANSIONS}
+      onToggleExpansion={toggleExpansion}
+    >
+      <div className="surface-card">
+        <h1>{data.overview.heroTitle}</h1>
+        <p>{data.overview.heroSubtitle}</p>
+      </div>
+    </AppShell>
   )
 }
-
-export default App
