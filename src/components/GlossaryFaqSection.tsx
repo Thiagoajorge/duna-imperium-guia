@@ -138,16 +138,6 @@ export function GlossaryFaqSection({ items, boardSpaces = [] }: GlossaryFaqSecti
             <article key={item.id} className="surface-card glossary-card">
               <div className="glossary-card-top">
                 <div className="glossary-title-row">
-                  {item.iconImage && (
-                    <img
-                      src={assetUrl(item.iconImage)}
-                      alt=""
-                      width={34}
-                      height={34}
-                      loading="lazy"
-                      className="glossary-icon-img"
-                    />
-                  )}
                   <div>
                     <h2 className="glossary-title">{item.titlePt}</h2>
                     {item.titleEn && item.titleEn !== item.titlePt && (
@@ -157,6 +147,16 @@ export function GlossaryFaqSection({ items, boardSpaces = [] }: GlossaryFaqSecti
                 </div>
                 <span className="tag">{item.badge}</span>
               </div>
+              {item.iconImage && (
+                <div className="glossary-icon-tray">
+                  <img
+                    src={assetUrl(item.iconImage)}
+                    alt={`Símbolo oficial: ${item.titlePt}`}
+                    loading="lazy"
+                    className="glossary-icon-img"
+                  />
+                </div>
+              )}
               <p className="space-meta-line">{item.summary}</p>
             </article>
           ))}

@@ -42,7 +42,7 @@ export const LEADERS_DATA = {
       nameEn: 'Paul Atreides',
       complexityIcons: 1,
       recommendedForFirstGame: true,
-      note: 'Recomendado pelo manual para a primeira partida (1 ícone). Lembrete do manual: se seu baralho estiver vazio, você não pode olhar a carta do topo — o descarte só é reembaralhado quando você precisar comprar uma carta.',
+      note: 'Habilidade — Presciência (Prescience): você pode olhar a carta do topo do seu baralho a qualquer momento (exceto se o baralho estiver vazio). Anel do Sinete — Disciplina (Discipline): compre 1 carta do seu baralho.',
       sourceId: 'base',
     },
     {
@@ -51,7 +51,7 @@ export const LEADERS_DATA = {
       nameEn: 'Glossu "The Beast" Rabban',
       complexityIcons: 1,
       recommendedForFirstGame: true,
-      note: 'Recomendado pelo manual para a primeira partida (1 ícone). Ótimo para iniciantes que querem ritmo direto e presença constante no tabuleiro.',
+      note: 'Habilidade — Feudo em Arrakis (Arrakis Fiefdom): começa a partida com recursos extras (+1 Especiaria e +1 Solari). Anel do Sinete — Brutalidade (Brutality): recruta 1 Tropa — ou 2 Tropas se você possuir ao menos uma Aliança de Facção.',
       sourceId: 'base',
     },
     {
@@ -60,7 +60,7 @@ export const LEADERS_DATA = {
       nameEn: 'Earl Memnon Thorvald',
       complexityIcons: 1,
       recommendedForFirstGame: true,
-      note: 'Recomendado pelo manual para a primeira partida (1 ícone). Estratégia limpa e fácil de acompanhar logo no primeiro jogo.',
+      note: 'Habilidade — Conexões (Connections): quando conquistar seu assento no Alto Conselho, ganhe +1 de Influência com qualquer Facção. Anel do Sinete — Reserva de Especiaria (Spice Hoard): ganhe +1 Especiaria.',
       sourceId: 'base',
     },
     {
@@ -69,7 +69,7 @@ export const LEADERS_DATA = {
       nameEn: 'Count Ilban Richese',
       complexityIcons: 1,
       recommendedForFirstGame: true,
-      note: 'Recomendado pelo manual para a primeira partida (1 ícone). Nota do FAQ: sua habilidade "Negociador Implacável" (Ruthless Negotiator) funciona somente ao pagar Solari no custo impresso de um espaço do tabuleiro — não ao pagar Solari numa habilidade de carta.',
+      note: 'Habilidade — Negociador Implacável (Ruthless Negotiator): sempre que pagar Solari pelo custo impresso de um espaço do tabuleiro (não em habilidades de cartas), compre 1 carta. Anel do Sinete — Manufatura (Manufacturing): ganhe +1 Solari.',
       sourceId: 'base',
     },
   ] satisfies readonly LeaderNote[],

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract and optimize official Dune: Imperium base-game artworks from the Galápagos PDF."""
+"""Extract and optimize official Dune: Imperium base-game artworks and iconography from the Galápagos PDF."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 import pymupdf
-from PIL import Image
+from PIL import Image, ImageOps
 
 DEFAULT_PDF = Path(
     "/home/antigravity/upload/46cc6c68-8f1c-4e98-840b-e497b5fb3216/"
@@ -45,6 +45,43 @@ def extract_xref_pil(doc: pymupdf.Document, xref: int) -> Image.Image:
         return rgba
 
     return img.convert("RGBA") if base_mode == "RGBA" else img.convert("RGB")
+
+
+def render_page_region(
+    doc: pymupdf.Document,
+    page_index: int,
+    rel_box: tuple[float, float, float, float],
+    scale: float = 4.0,
+    uncrop_mediabox: bool = True,
+) -> Image.Image:
+    """Render a normalized (x0, y0, x1, y1 in 0..1) region from a PDF page."""
+    page = doc[page_index]
+    orig_crop = page.cropbox
+    try:
+        if uncrop_mediabox:
+            page.set_cropbox(page.mediabox)
+        rect = page.rect
+        clip = pymupdf.Rect(
+            rect.x0 + rect.width * rel_box[0],
+            rect.y0 + rect.height * rel_box[1],
+            rect.x0 + rect.width * rel_box[2],
+            rect.y0 + rect.height * rel_box[3],
+        )
+        pix = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), clip=clip, alpha=False)
+        return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    finally:
+        if uncrop_mediabox:
+            page.set_cropbox(orig_crop)
+
+
+def make_arrow_light(img: Image.Image) -> Image.Image:
+    """Convert dark silhouette arrow icon (xref 909) into crisp parchment-white on transparent alpha."""
+    rgba = img.convert("RGBA")
+    r, g, b, a = rgba.split()
+    inv_r = ImageOps.invert(r)
+    inv_g = ImageOps.invert(g)
+    inv_b = ImageOps.invert(b)
+    return Image.merge("RGBA", (inv_r, inv_g, inv_b, a))
 
 
 def composite_row(
@@ -110,7 +147,7 @@ def main() -> None:
     board_img = extract_xref_pil(doc, 805)
     manifest["board-full.webp"] = save_webp(board_img, "board-full.webp", max_dim=1400, quality=80)
 
-    # 3. Standalone cards & leader
+    # 3. Standalone cards, agent icons & Page 16 native transparent symbols
     single_xrefs: list[tuple[str, int, int | None, int]] = [
         ("card-lady-jessica.webp", 895, 520, 88),
         ("conflict-arrakina-sitiada.webp", 653, 420, 88),
@@ -126,6 +163,19 @@ def main() -> None:
         ("icon-cidade.webp", 15, 128, 90),
         ("icon-especiaria.webp", 12, 128, 90),
         ("mentat-piece.webp", 830, 160, 90),
+        # Page 16 official iconography symbols
+        ("sym-dobra-espacial.webp", 715, 128, 92),
+        ("sym-agente-espadachim.webp", 738, 128, 92),
+        ("sym-anel-do-sinete.webp", 758, 128, 92),
+        ("sym-comprar-carta.webp", 753, 128, 92),
+        ("sym-comprar-intriga.webp", 755, 128, 92),
+        ("sym-controle.webp", 749, 128, 92),
+        ("sym-espada.webp", 914, 128, 92),
+        ("sym-excluir.webp", 760, 128, 92),
+        ("sym-fabricante.webp", 762, 128, 92),
+        ("sym-ponto-vitoria.webp", 889, 128, 92),
+        ("sym-roubar-intriga.webp", 740, 128, 92),
+        ("sym-tropa.webp", 912, 128, 92),
     ]
     for filename, xref, max_dim, quality in single_xrefs:
         im = extract_xref_pil(doc, xref)
@@ -181,7 +231,7 @@ def main() -> None:
     )
     manifest["resources-trio.webp"] = save_webp(resources_row, "resources-trio.webp", max_dim=400, quality=92)
 
-    # 9. Starting deck unique cards fan/row (7 unique starting cards)
+    # 9. Starting deck unique cards row (7 unique starting cards)
     starting_deck = composite_row(
         [
             extract_xref_pil(doc, 126),
@@ -198,9 +248,84 @@ def main() -> None:
     )
     manifest["starting-deck.webp"] = save_webp(starting_deck, "starting-deck.webp", max_dim=1100, quality=85)
 
+    # 10. Composite & cropped official iconography badges (Page 16, Page 3, and Board)
+    # 10a. Influence gain across the 4 Factions
+    inf_factions = composite_row(
+        [
+            extract_xref_pil(doc, 765),
+            extract_xref_pil(doc, 768),
+            extract_xref_pil(doc, 771),
+            extract_xref_pil(doc, 718),
+        ],
+        target_height=76,
+        gap=8,
+        padding=4,
+    )
+    manifest["sym-influencia-faccoes.webp"] = save_webp(inf_factions, "sym-influencia-faccoes.webp", max_dim=360, quality=92)
+
+    # 10b. Influence +1?, +2?, -1? (any faction)
+    inf_choice = composite_row(
+        [
+            extract_xref_pil(doc, 721),
+            extract_xref_pil(doc, 724),
+            extract_xref_pil(doc, 727),
+        ],
+        target_height=76,
+        gap=10,
+        padding=4,
+    )
+    manifest["sym-influencia-escolha.webp"] = save_webp(inf_choice, "sym-influencia-escolha.webp", max_dim=280, quality=92)
+
+    # 10c. Cost arrows (→ ↓ ▾) lightened for crisp legibility on dark surfaces
+    arrow_right = make_arrow_light(extract_xref_pil(doc, 909))
+    arrow_down = arrow_right.rotate(-90, expand=True)
+    chevron_down = extract_xref_pil(doc, 751)
+    cost_arrows = composite_row([arrow_right, arrow_down, chevron_down], target_height=56, gap=12, padding=6)
+    manifest["sym-seta-custo.webp"] = save_webp(cost_arrows, "sym-seta-custo.webp", max_dim=260, quality=92)
+
+    # 10d. Adquirir (cropped from Lady Jessica top-right cost + acquire chevron)
+    jessica = extract_xref_pil(doc, 895)
+    jw, jh = jessica.size
+    adquirir_crop = jessica.crop((int(jw * 0.78), int(jh * 0.02), int(jw * 0.99), int(jh * 0.36)))
+    manifest["sym-adquirir.webp"] = save_webp(adquirir_crop, "sym-adquirir.webp", max_dim=140, quality=92)
+
+    # 10e. Aliança badge (Guild token + crisp "Aliança:" ribbon with zero paper margin)
+    alianca_badge = render_page_region(doc, 15, (0.380, 0.310, 0.487, 0.332), scale=4.0)
+    alianca_pair = composite_row([extract_xref_pil(doc, 820), alianca_badge], target_height=74, gap=8, padding=4)
+    manifest["sym-alianca.webp"] = save_webp(alianca_pair, "sym-alianca.webp", max_dim=320, quality=92)
+
+    # 10f. Requisito de Influência ("2 de Influência:" Fremen badge with zero paper margin)
+    req_inf_badge = render_page_region(doc, 15, (0.806, 0.294, 0.946, 0.315), scale=4.0)
+    manifest["sym-requisito-influencia.webp"] = save_webp(req_inf_badge, "sym-requisito-influencia.webp", max_dim=280, quality=92)
+
+    # 10g. Persuasão ("1" blue diamond on transparent background via exact xref=917 bbox)
+    pers_diamond = extract_xref_pil(doc, 917).convert("RGBA")
+    p16 = doc[15]
+    p917_rect = next(info["bbox"] for info in p16.get_image_info(xrefs=True) if info["xref"] == 917)
+    p917_pix = p16.get_pixmap(matrix=pymupdf.Matrix(5.0, 5.0), clip=pymupdf.Rect(p917_rect), alpha=False)
+    pers_p16 = Image.frombytes("RGB", (p917_pix.width, p917_pix.height), p917_pix.samples).convert("RGBA")
+    pers_p16 = pers_p16.resize(pers_diamond.size, Image.Resampling.LANCZOS)
+    pers_p16.putalpha(pers_diamond.split()[3])
+    manifest["sym-persuasao.webp"] = save_webp(pers_p16, "sym-persuasao.webp", max_dim=128, quality=92)
+
+    # 10h. Espaço de Combate (crossed swords emblem cropped from Arrakina on board-full)
+    bw, bh = board_img.size
+    combat_crop = board_img.crop((int(bw * 0.755), int(bh * 0.258), int(bw * 0.842), int(bh * 0.324)))
+    manifest["sym-combate-espadas.webp"] = save_webp(combat_crop, "sym-combate-espadas.webp", max_dim=180, quality=92)
+
+    # 10i. Assento no Alto Conselho (High Council +2 Persuasion seat cropped from board-full)
+    council_crop = board_img.crop((int(bw * 0.402), int(bh * 0.032), int(bw * 0.578), int(bh * 0.088)))
+    manifest["sym-alto-conselho.webp"] = save_webp(council_crop, "sym-alto-conselho.webp", max_dim=280, quality=92)
+
+    # 10j. Símbolo do Baralho Inicial (top-left diamond emblem on Anel do Sinete header bar)
+    ring_card = extract_xref_pil(doc, 846)
+    rw, rh = ring_card.size
+    starter_crop = ring_card.crop((int(rw * 0.03), int(rh * 0.025), int(rw * 0.72), int(rh * 0.11)))
+    manifest["sym-baralho-inicial.webp"] = save_webp(starter_crop, "sym-baralho-inicial.webp", max_dim=260, quality=92)
+
     manifest_path = OUT_DIR / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Extracted {len(manifest)} artworks into {OUT_DIR}")
+    print(f"Extracted {len(manifest)} artworks & symbols into {OUT_DIR}")
     for key, info in manifest.items():
         print(f"  {key:34s} {info['width']}x{info['height']}  {int(info['bytes']) / 1024:.1f} KB")
 

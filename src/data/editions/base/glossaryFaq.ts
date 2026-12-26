@@ -2,15 +2,102 @@ import type { GlossaryFaqItem } from '../../types'
 
 export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
   // =========================================================================
-  // ÍCONES OFICIAIS (Manual p. 16)
+  // ÍCONES DE AGENTE (7 Ícones do Tabuleiro & Cartas — Manual p. 9)
+  // =========================================================================
+  {
+    id: 'icon-agente-imperador',
+    category: 'icon',
+    titlePt: 'Ícone de Agente: Imperador',
+    titleEn: 'Emperor Agent Icon',
+    aliasesPt: ['Casa Corrino', 'Conspirar', 'Riqueza'],
+    iconImage: 'assets/base/icon-imperador.webp',
+    summary:
+      'Permite enviar 1 Agente a um dos dois espaços do Imperador (Conspirar ou Riqueza), concedendo +1 de Influência com o Imperador e muito Solari.',
+    sourceId: 'base',
+  },
+  {
+    id: 'icon-agente-guilda',
+    category: 'icon',
+    titlePt: 'Ícone de Agente: Guilda Espacial',
+    titleEn: 'Spacing Guild Agent Icon',
+    aliasesPt: ['Paquete', 'Dobra Espacial'],
+    aliasesEn: ['Heighliner'],
+    iconImage: 'assets/base/icon-guilda.webp',
+    summary:
+      'Permite enviar 1 Agente a um dos dois espaços da Guilda Espacial (Paquete ou Dobra Espacial), concedendo +1 de Influência com a Guilda Espacial.',
+    sourceId: 'base',
+  },
+  {
+    id: 'icon-agente-bene-gesserit',
+    category: 'icon',
+    titlePt: 'Ícone de Agente: Bene Gesserit',
+    titleEn: 'Bene Gesserit Agent Icon',
+    aliasesPt: ['Reprodução Seletiva', 'Segredos'],
+    iconImage: 'assets/base/icon-bene-gesserit.webp',
+    summary:
+      'Permite enviar 1 Agente a um dos dois espaços da Irmandade Bene Gesserit (Reprodução Seletiva ou Segredos), concedendo +1 de Influência com a Bene Gesserit.',
+    sourceId: 'base',
+  },
+  {
+    id: 'icon-agente-fremen',
+    category: 'icon',
+    titlePt: 'Ícone de Agente: Fremen',
+    titleEn: 'Fremen Agent Icon',
+    aliasesPt: ['Guerreiros Resistentes', 'Trajestiladores'],
+    aliasesEn: ['Hardy Warriors', 'Stillsuits'],
+    iconImage: 'assets/base/icon-fremen.webp',
+    summary:
+      'Permite enviar 1 Agente a um dos dois espaços Fremen (Guerreiros Resistentes ou Trajestiladores — ambos Espaços de Combate), concedendo +1 de Influência com os Fremen.',
+    sourceId: 'base',
+  },
+  {
+    id: 'icon-agente-landsraad',
+    category: 'icon',
+    titlePt: 'Ícone de Agente: Landsraad',
+    titleEn: 'Landsraad Agent Icon',
+    aliasesPt: ['Alto Conselho', 'Espadachim', 'Mentat', 'Convocar Tropas', 'Salão da Oratória'],
+    aliasesEn: ['High Council', 'Swordmaster', 'Rally Troops', 'Hall of Oratory'],
+    iconImage: 'assets/base/icon-landsraad.webp',
+    summary:
+      'Pentágono verde que dá acesso aos 5 espaços do Conselho do Landsraad (Alto Conselho, Salão da Oratória, Mentat, Convocar Tropas e Espadachim).',
+    sourceId: 'base',
+  },
+  {
+    id: 'icon-agente-cidade',
+    category: 'icon',
+    titlePt: 'Ícone de Agente: Cidade',
+    titleEn: 'City Agent Icon',
+    aliasesPt: ['Arrakina', 'Cartago', 'Estação de Pesquisa', 'Sietch Tabr'],
+    aliasesEn: ['Arrakeen', 'Carthag', 'Research Station'],
+    iconImage: 'assets/base/icon-cidade.webp',
+    summary:
+      'Círculo azul que permite enviar 1 Agente às áreas habitadas de Duna (Arrakina, Cartago, Estação de Pesquisa e Sietch Tabr) — todas são Espaços de Combate.',
+    sourceId: 'base',
+  },
+  {
+    id: 'icon-agente-especiaria',
+    category: 'icon',
+    titlePt: 'Ícone de Agente: Comércio de Especiaria',
+    titleEn: 'Spice Trade Agent Icon',
+    aliasesPt: ['CHOAM', 'Deserto', 'A Grande Chã', 'Bacia Hagga', 'Bacia Imperial'],
+    aliasesEn: ['The Great Flat', 'Hagga Basin', 'Imperial Basin', 'Sell Melange'],
+    iconImage: 'assets/base/icon-especiaria.webp',
+    summary:
+      'Triângulo amarelo que acessa tanto os 2 espaços da CHOAM (Vender Mélange e Contrato Seguro) quanto os 3 espaços de mineração do deserto (A Grande Chã, Bacia Hagga e Bacia Imperial).',
+    sourceId: 'base',
+  },
+
+  // =========================================================================
+  // ÍCONES OFICIAIS DE CARTAS E TABULEIRO (Manual pp. 3, 10, 16)
   // =========================================================================
   {
     id: 'icon-adquirir',
     category: 'icon',
     titlePt: 'Efeito ao Adquirir',
     titleEn: 'Acquire Effect',
+    iconImage: 'assets/base/sym-adquirir.webp',
     summary:
-      'Caixa especial abaixo do custo em Persuasão. Você recebe esse efeito UMA única vez no momento em que compra a carta (não quando a joga da mão).',
+      'Caixa especial exibida logo abaixo do custo em Persuasão no canto superior direito da carta. Você recebe esse efeito UMA única vez no momento em que compra a carta (não quando a joga da mão).',
     sourceId: 'base',
   },
   {
@@ -18,6 +105,7 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     category: 'icon',
     titlePt: 'Dobra Espacial',
     titleEn: 'Foldspace',
+    iconImage: 'assets/base/sym-dobra-espacial.webp',
     summary:
       'Adquira 1 carta Dobra Espacial da Reserva para a sua Pilha de Descarte. Só pode ser adquirida por meio deste ícone (nunca com Persuasão).',
     sourceId: 'base',
@@ -27,8 +115,20 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     category: 'icon',
     titlePt: 'Agente (Espadachim)',
     titleEn: 'Agent / Swordmaster',
+    iconImage: 'assets/base/sym-agente-espadachim.webp',
     summary:
       'No espaço Espadachim (8 Solari, uma vez por jogo), você desbloqueia permanentemente seu 3º Agente até o fim da partida.',
+    sourceId: 'base',
+  },
+  {
+    id: 'icon-alto-conselho',
+    category: 'icon',
+    titlePt: 'Assento no Alto Conselho (+2 Persuasão)',
+    titleEn: 'High Council Seat',
+    aliasesPt: ['Conselheiro'],
+    iconImage: 'assets/base/sym-alto-conselho.webp',
+    summary:
+      'Ao pagar 5 Solari no espaço Alto Conselho (uma vez por jogo), você coloca seu marcador de Conselheiro em um assento e ganha +2 de Persuasão permanentes em todos os seus Turnos de Revelar.',
     sourceId: 'base',
   },
   {
@@ -37,6 +137,7 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     titlePt: 'Requisito de Aliança',
     titleEn: 'Alliance Requirement',
     aliasesPt: ['Marcador de Aliança'],
+    iconImage: 'assets/base/sym-alianca.webp',
     summary:
       'Você só pode usar o efeito indicado se atualmente possuir o Marcador de Aliança da Facção exibida (alcançado primeiro em 4 de Influência).',
     sourceId: 'base',
@@ -46,8 +147,31 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     category: 'icon',
     titlePt: 'Anel do Sinete',
     titleEn: 'Signet Ring',
+    iconImage: 'assets/base/sym-anel-do-sinete.webp',
     summary:
       'Ao jogar sua carta Anel do Sinete em um Turno do Agente, você dispara a habilidade exclusiva do Anel do Sinete impressa à direita do seu Líder.',
+    sourceId: 'base',
+  },
+  {
+    id: 'icon-baralho-inicial',
+    category: 'icon',
+    titlePt: 'Símbolo do Baralho Inicial',
+    titleEn: 'Starting Deck Symbol',
+    aliasesPt: ['Cartas iniciais'],
+    iconImage: 'assets/base/sym-baralho-inicial.webp',
+    summary:
+      'O pequeno losango branco à esquerda do título identifica as 10 cartas que compõem o baralho inicial igual de cada jogador (útil para saber quais cartas fracas priorizar na hora de Excluir).',
+    sourceId: 'base',
+  },
+  {
+    id: 'icon-combate-espadas',
+    category: 'icon',
+    titlePt: 'Espaço de Combate (Espadas Cruzadas)',
+    titleEn: 'Combat Space Symbol',
+    aliasesPt: ['Enviar tropas ao conflito'],
+    iconImage: 'assets/base/sym-combate-espadas.webp',
+    summary:
+      'Espaços com ilustração de deserto e duas espadas brancas cruzadas no canto inferior direito permitem enviar ao Conflito as tropas recrutadas naquele turno + até 2 tropas adicionais da guarnição.',
     sourceId: 'base',
   },
   {
@@ -55,6 +179,7 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     category: 'icon',
     titlePt: 'Comprar Carta',
     titleEn: 'Draw a Card',
+    iconImage: 'assets/base/sym-comprar-carta.webp',
     summary:
       'Compre uma carta do seu baralho. Se o baralho acabar, reembaralhe sua Pilha de Descarte para formar um novo baralho e continue comprando.',
     sourceId: 'base',
@@ -64,8 +189,20 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     category: 'icon',
     titlePt: 'Comprar Carta de Intriga',
     titleEn: 'Draw an Intrigue Card',
+    iconImage: 'assets/base/sym-comprar-intriga.webp',
     summary:
       'Compre do Baralho de Intriga e mantenha virada para baixo separada do baralho. Você pode consultá-la a qualquer momento e só revela quando jogar.',
+    sourceId: 'base',
+  },
+  {
+    id: 'icon-controle',
+    category: 'icon',
+    titlePt: 'Controle de Espaço (Bandeira)',
+    titleEn: 'Control Banner',
+    aliasesPt: ['Marcador de Controle', 'Bônus Defensivo'],
+    iconImage: 'assets/base/sym-controle.webp',
+    summary:
+      'Vencer um Conflito de Arrakina, Cartago ou Bacia Imperial coloca seu Marcador de Controle na bandeira do local. Sempre que qualquer jogador enviar Agente ali, você ganha o bônus (1 Solari ou 1 Especiaria). Se surgir novo Conflito por esse local, você pode enviar 1 tropa do estoque como Bônus Defensivo.',
     sourceId: 'base',
   },
   {
@@ -73,6 +210,7 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     category: 'icon',
     titlePt: 'Espada (Força de Combate)',
     titleEn: 'Sword / Combat Strength',
+    iconImage: 'assets/base/sym-espada.webp',
     summary:
       'Cada espada revelada no Turno de Revelar soma +1 de força no Conflito — desde que você tenha ao menos 1 tropa no Conflito.',
     sourceId: 'base',
@@ -83,6 +221,7 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     titlePt: 'Excluir uma Carta (X Preto)',
     titleEn: 'Trash a Card',
     aliasesPt: ['remover carta'],
+    iconImage: 'assets/base/sym-excluir.webp',
     summary:
       'Remova permanentemente 1 carta da sua mão, Pilha de Descarte ou em jogo até o fim da partida (cartas da Reserva voltam às suas pilhas). Excluir é opcional, salvo quando for pagamento de custo ou quando a carta mandar excluir a si própria.',
     sourceId: 'base',
@@ -93,6 +232,7 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     titlePt: 'Fabricante',
     titleEn: 'Maker',
     aliasesPt: ['Verme da Areia', 'Especiaria bônus'],
+    iconImage: 'assets/base/sym-fabricante.webp',
     summary:
       'Os 3 espaços com este ícone (A Grande Chã, Bacia Hagga e Bacia Imperial) acumulam +1 Especiaria bônus na Fase 4 sempre que ficarem sem Agente. Quem enviar Agente leva a base + todo o bônus acumulado.',
     sourceId: 'base',
@@ -100,10 +240,23 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
   {
     id: 'icon-influencia',
     category: 'icon',
-    titlePt: 'Ganhar / Perder Influência',
-    titleEn: 'Gain / Lose Influence',
+    titlePt: 'Ganhar Influência com uma Facção',
+    titleEn: 'Gain Faction Influence',
+    aliasesPt: ['Trilha de Influência'],
+    iconImage: 'assets/base/sym-influencia-faccoes.webp',
     summary:
-      'Mova seu cubo na Trilha de Influência da Facção mostrada (ou escolha 1 Facção no símbolo "?"). Ao ganhar 2 de Influência com "?", ambos os pontos devem ir para a mesma Facção.',
+      'Avance seu cubo 1 espaço na Trilha de Influência da Facção específica exibida no losango (Imperador, Guilda Espacial, Bene Gesserit ou Fremen).',
+    sourceId: 'base',
+  },
+  {
+    id: 'icon-influencia-escolha',
+    category: 'icon',
+    titlePt: 'Ganhar 1, Ganhar 2 ou Perder 1 Influência (?)',
+    titleEn: 'Gain / Lose Influence (Any Faction)',
+    aliasesPt: ['Escolher Facção'],
+    iconImage: 'assets/base/sym-influencia-escolha.webp',
+    summary:
+      'Escolha qualquer uma das quatro Facções para subir 1, subir 2 (seta dupla — ambos os pontos precisam ir para a MESMA Facção) ou perder 1 de Influência (seta vermelha para baixo).',
     sourceId: 'base',
   },
   {
@@ -111,6 +264,7 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     category: 'icon',
     titlePt: 'Requisito de Influência',
     titleEn: 'Influence Requirement',
+    iconImage: 'assets/base/sym-requisito-influencia.webp',
     summary:
       'Você só pode usar o espaço ou efeito se já tiver ao menos o valor mínimo de Influência mostrado com aquela Facção (ex.: Sietch Tabr exige 2+ Fremen).',
     sourceId: 'base',
@@ -128,10 +282,11 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
   {
     id: 'icon-pagando-custo',
     category: 'icon',
-    titlePt: 'Pagando um Custo (Seta →)',
+    titlePt: 'Pagando um Custo (Setas → ↓ ▾)',
     titleEn: 'Paying a Cost Arrow',
+    iconImage: 'assets/base/sym-seta-custo.webp',
     summary:
-      'Tudo à esquerda (ou acima) da seta é custo opcional; tudo à direita (ou abaixo) é o efeito. Você nunca é obrigado a pagar, mas só pode pagar no máximo uma vez por turno.',
+      'Tudo à esquerda (ou acima) da seta é custo opcional; tudo à direita (ou abaixo) é o efeito. Você nunca é obrigado a pagar em cartas normais, mas só pode pagar no máximo uma vez por turno.',
     sourceId: 'base',
   },
   {
@@ -139,8 +294,9 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     category: 'icon',
     titlePt: 'Persuasão',
     titleEn: 'Persuasion',
+    iconImage: 'assets/base/sym-persuasao.webp',
     summary:
-      'Moeda temporária gerada no Turno de Revelar para adquirir cartas da Linha Imperial ou da Reserva. Não é acumulável entre rodadas: sobrou, perdeu.',
+      'Moeda temporária gerada no Turno de Revelar para adquirir cartas da Linha Imperial ou da Reserva (custo exibido no losango azul do canto superior direito). Não é acumulável entre rodadas: sobrou, perdeu.',
     sourceId: 'base',
   },
   {
@@ -148,6 +304,7 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     category: 'icon',
     titlePt: 'Ponto de Vitória (PV)',
     titleEn: 'Victory Point (VP)',
+    iconImage: 'assets/base/sym-ponto-vitoria.webp',
     summary:
       'Avance seu marcador na Trilha de Pontuação. Chegar a 10 PV ativa o Fim de Jogo ao término da rodada (você pode passar de 12 PV mesmo a trilha terminando no 12).',
     sourceId: 'base',
@@ -167,6 +324,7 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     category: 'icon',
     titlePt: 'Roubar Intriga',
     titleEn: 'Steal Intrigue',
+    iconImage: 'assets/base/sym-roubar-intriga.webp',
     summary:
       'Cada oponente que possuir 4 ou mais Cartas de Intriga deve entregar uma delas (escolhida aleatoriamente) para você.',
     sourceId: 'base',
@@ -176,13 +334,14 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     category: 'icon',
     titlePt: 'Tropa (Recrutar)',
     titleEn: 'Troop (Recruit)',
+    iconImage: 'assets/base/sym-tropa.webp',
     summary:
       'Pegue 1 tropa do seu estoque e coloque-a na sua guarnição. Se você a recrutou durante um turno em que enviou Agente a um espaço de Combate, pode mandá-la direto para o Conflito.',
     sourceId: 'base',
   },
 
   // =========================================================================
-  // TERMOS OFICIAIS (Manual p. 16)
+  // TERMOS OFICIAIS (Manual p. 16 — termos puramente textuais sem ícone próprio)
   // =========================================================================
   {
     id: 'term-chamar',
@@ -191,15 +350,6 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     titleEn: 'Recall an Agent',
     summary:
       'Quando um efeito manda chamar um Agente, devolva-o para o seu Líder para poder enviá-lo novamente em outro Turno do Agente na mesma rodada.',
-    sourceId: 'base',
-  },
-  {
-    id: 'term-controle',
-    category: 'term',
-    titlePt: 'Controle de Espaço',
-    titleEn: 'Control',
-    summary:
-      'Vencer um Conflito de Arrakina, Cartago ou Bacia Imperial coloca seu Marcador de Controle na bandeira do local. Sempre que qualquer jogador enviar Agente ali, você ganha o bônus (1 Solari ou 1 Especiaria). Se surgir novo Conflito por esse local, você pode enviar 1 tropa do estoque como Bônus Defensivo.',
     sourceId: 'base',
   },
   {
@@ -226,7 +376,7 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     titlePt: 'Laço Fremen',
     titleEn: 'Fremen Bond',
     summary:
-      'Ativa se você tiver ao menos OUTRA carta Fremen em jogo na rodada. Duas cartas com Laço Fremen ativam uma à outra independentemente da ordem em que foram jogadas.',
+      'Aparece em texto ("Laço Fremen:" / "Fremen Bond:") na Caixa de Revelar sem ícone separado. Ativa se você tiver ao menos OUTRA carta Fremen em jogo na rodada. Duas cartas com Laço Fremen ativam uma à outra independentemente da ordem em que foram jogadas.',
     sourceId: 'base',
   },
   {
@@ -322,7 +472,7 @@ export const GLOSSARY_FAQ_DATA: readonly GlossaryFaqItem[] = [
     titleEn: 'Corner the Market',
     aliasesPt: ['Encurrale o Mercado'],
     summary:
-      'Conte todas as cartas A Especiaria Deve Fluir no seu baralho e Pilha de Descarte. Para o 2º PV, você precisa ter estritamente mais cópias do que cada oponente individualmente (empate não serve).',
+      'Conte todas as cartas A Especiaria Deve Fluir no seu baralho e Pilha de Descarte. As duas condições de +1 PV são independentes: você ganha 1 PV se tiver ao menos duas cópias e 1 PV se tiver estritamente mais cópias do que cada oponente individualmente (empate não serve).',
     sourceId: 'base',
   },
   {

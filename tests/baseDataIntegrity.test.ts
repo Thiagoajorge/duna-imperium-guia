@@ -126,11 +126,41 @@ describe('Base edition data integrity', () => {
     expect(BASE_EDITION.intrigueTypes).toHaveLength(3)
 
     const faqCount = BASE_EDITION.glossaryFaq.filter((i) => i.category === 'faq').length
+    const iconItems = BASE_EDITION.glossaryFaq.filter((i) => i.category === 'icon')
     const iconTermCount = BASE_EDITION.glossaryFaq.filter(
       (i) => i.category === 'icon' || i.category === 'term',
     ).length
     expect(faqCount).toBeGreaterThanOrEqual(25)
-    expect(iconTermCount).toBeGreaterThanOrEqual(20)
+    expect(iconItems.length).toBeGreaterThanOrEqual(28)
+    expect(iconTermCount).toBeGreaterThanOrEqual(30)
+
+    // Every single iconography item MUST display an official symbol image
+    for (const item of iconItems) {
+      expect(item.iconImage, `Iconography item "${item.id}" is missing iconImage`).toBeTruthy()
+    }
+
+    // Key symbols previously missing or unillustrated must be present
+    const iconIds = new Set(iconItems.map((i) => i.id))
+    for (const requiredId of [
+      'icon-adquirir',
+      'icon-controle',
+      'icon-combate-espadas',
+      'icon-alto-conselho',
+      'icon-baralho-inicial',
+      'icon-influencia-escolha',
+      'icon-agente-imperador',
+      'icon-agente-fremen',
+      'icon-agente-landsraad',
+    ]) {
+      expect(iconIds.has(requiredId), `Missing iconography entry: ${requiredId}`).toBe(true)
+    }
+
+    // All 4 beginner leaders include their verified Left + Signet Ring abilities
+    for (const leader of BASE_EDITION.leaders.recommendedBeginners) {
+      expect(leader.note, `Missing Signet Ring detail for ${leader.namePt}`).toMatch(
+        /Anel do Sinete/i,
+      )
+    }
   })
 
   it('contains zero expansion, solo/Casa Hagal, or broken machine-translation leaks', () => {

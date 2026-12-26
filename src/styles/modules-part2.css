@@ -263,6 +263,11 @@
   gap: var(--space-2);
 }
 
+.glossary-card-top .tag {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .glossary-title-row {
   display: flex;
   align-items: center;
@@ -273,11 +278,24 @@
   font-size: var(--text-lg);
 }
 
+.glossary-icon-tray {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 58px;
+  min-width: 68px;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+}
+
 .glossary-icon-img {
-  width: 34px;
-  height: 34px;
+  height: 44px;
+  width: auto;
+  max-width: 210px;
   object-fit: contain;
-  flex-shrink: 0;
 }
 
 @media (min-width: 720px) {

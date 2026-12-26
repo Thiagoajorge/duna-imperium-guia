@@ -95,6 +95,78 @@
     "height": 147,
     "bytes": 2564
   },
+  "sym-dobra-espacial.webp": {
+    "file": "sym-dobra-espacial.webp",
+    "width": 60,
+    "height": 91,
+    "bytes": 2506
+  },
+  "sym-agente-espadachim.webp": {
+    "file": "sym-agente-espadachim.webp",
+    "width": 93,
+    "height": 82,
+    "bytes": 2320
+  },
+  "sym-anel-do-sinete.webp": {
+    "file": "sym-anel-do-sinete.webp",
+    "width": 60,
+    "height": 53,
+    "bytes": 2174
+  },
+  "sym-comprar-carta.webp": {
+    "file": "sym-comprar-carta.webp",
+    "width": 60,
+    "height": 91,
+    "bytes": 2736
+  },
+  "sym-comprar-intriga.webp": {
+    "file": "sym-comprar-intriga.webp",
+    "width": 60,
+    "height": 91,
+    "bytes": 1970
+  },
+  "sym-controle.webp": {
+    "file": "sym-controle.webp",
+    "width": 59,
+    "height": 71,
+    "bytes": 1064
+  },
+  "sym-espada.webp": {
+    "file": "sym-espada.webp",
+    "width": 60,
+    "height": 82,
+    "bytes": 2832
+  },
+  "sym-excluir.webp": {
+    "file": "sym-excluir.webp",
+    "width": 60,
+    "height": 91,
+    "bytes": 2386
+  },
+  "sym-fabricante.webp": {
+    "file": "sym-fabricante.webp",
+    "width": 82,
+    "height": 74,
+    "bytes": 3014
+  },
+  "sym-ponto-vitoria.webp": {
+    "file": "sym-ponto-vitoria.webp",
+    "width": 88,
+    "height": 88,
+    "bytes": 4190
+  },
+  "sym-roubar-intriga.webp": {
+    "file": "sym-roubar-intriga.webp",
+    "width": 78,
+    "height": 64,
+    "bytes": 2606
+  },
+  "sym-tropa.webp": {
+    "file": "sym-tropa.webp",
+    "width": 60,
+    "height": 64,
+    "bytes": 1674
+  },
   "leader-duque-leto.webp": {
     "file": "leader-duque-leto.webp",
     "width": 758,
@@ -130,5 +202,65 @@
     "width": 1100,
     "height": 211,
     "bytes": 33850
+  },
+  "sym-influencia-faccoes.webp": {
+    "file": "sym-influencia-faccoes.webp",
+    "width": 336,
+    "height": 84,
+    "bytes": 8878
+  },
+  "sym-influencia-escolha.webp": {
+    "file": "sym-influencia-escolha.webp",
+    "width": 256,
+    "height": 84,
+    "bytes": 7252
+  },
+  "sym-seta-custo.webp": {
+    "file": "sym-seta-custo.webp",
+    "width": 234,
+    "height": 68,
+    "bytes": 3312
+  },
+  "sym-adquirir.webp": {
+    "file": "sym-adquirir.webp",
+    "width": 59,
+    "height": 133,
+    "bytes": 2532
+  },
+  "sym-alianca.webp": {
+    "file": "sym-alianca.webp",
+    "width": 320,
+    "height": 75,
+    "bytes": 11222
+  },
+  "sym-requisito-influencia.webp": {
+    "file": "sym-requisito-influencia.webp",
+    "width": 280,
+    "height": 60,
+    "bytes": 6772
+  },
+  "sym-persuasao.webp": {
+    "file": "sym-persuasao.webp",
+    "width": 62,
+    "height": 60,
+    "bytes": 1452
+  },
+  "sym-combate-espadas.webp": {
+    "file": "sym-combate-espadas.webp",
+    "width": 149,
+    "height": 113,
+    "bytes": 4046
+  },
+  "sym-alto-conselho.webp": {
+    "file": "sym-alto-conselho.webp",
+    "width": 280,
+    "height": 90,
+    "bytes": 8210
+  },
+  "sym-baralho-inicial.webp": {
+    "file": "sym-baralho-inicial.webp",
+    "width": 219,
+    "height": 36,
+    "bytes": 2484
   }
 }
